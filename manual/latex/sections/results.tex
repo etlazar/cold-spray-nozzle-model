@@ -1,0 +1,82 @@
+\section{Example Results}
+\label{sec:results}
+
+This section shows the results of a run with the default inputs
+(Tables~\ref{tab:gui-inputs} and~\ref{tab:code-inputs}): nitrogen at
+\SI{200}{psig} and \SI{200}{\celsius}, $c_{p,g}=\SI{1.04}{\kilo\joule\per\kilogram\per\kelvin}$,
+particles with a density of \SI{7310}{\kilogram\per\cubic\metre},
+$c_{p,p}=\SI{227}{\joule\per\kilogram\per\kelvin}$ and D10, D50 and D90 of
+2, 10 and \SI{30}{\micro\metre} starting at \SI{0.1}{\metre\per\second} and
+\SI{25}{\celsius}, an inlet length of \SI{5}{mm}, a standoff distance of
+\SI{25}{mm}, a step size of \SI{0.001}{mm}, and the bow shock on. The plots
+were made with \code{manual/make\_figures.py}. In each plot, the dashed line
+marks the nozzle exit (\SI{174.93}{mm}) and the dotted line marks the bow
+shock (\SI{199.12}{mm}, \SI{0.81}{mm} ahead of the substrate at \SI{199.93}{mm}).
+
+\paragraph{Nozzle.} Figure~\ref{fig:res-nozzle} shows the nozzle wall
+profile for the default geometry.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{nozzle.png}
+\caption{Nozzle wall profile for the default geometry. The radius axis is
+stretched relative to the axial axis. The dotted line is the standoff region
+between the nozzle exit and the substrate.}
+\label{fig:res-nozzle}
+\end{figure}
+
+\paragraph{Mach number.} The flow accelerates through the converging
+section, is sonic in the throat, and is supersonic in the diverging section,
+reaching $M=2.86$ at the exit (Figure~\ref{fig:res-mach}). The Mach number
+stays constant in the standoff region, drops to 0.48 across the bow shock,
+and then falls to zero at the substrate.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{mach.png}
+\caption{Gas Mach number along the nozzle and standoff region for the default
+inputs.}
+\label{fig:res-mach}
+\end{figure}
+
+\paragraph{Velocity.} The gas reaches \SI{781}{\metre\per\second} at the exit
+(Figure~\ref{fig:res-velocity}). The particles lag behind the gas, and the
+larger the particle, the larger the lag. At the substrate, the D10, D50 and
+D90 particles reach 678, 559 and \SI{395}{\metre\per\second}. The inset shows
+the last \SI{5}{mm}: behind the shock the gas slows to zero, and the smallest
+particles slow down the most.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{velocity.png}
+\caption{Gas and particle velocity for the default inputs. The inset shows
+the last \SI{5}{mm} before the substrate, including the bow shock.}
+\label{fig:res-velocity}
+\end{figure}
+
+\paragraph{Temperature.} The particles start at \SI{25}{\celsius} and heat up
+to nearly the stagnation temperature in the inlet and converging section
+(Figure~\ref{fig:res-temperature}). In the diverging section, the gas cools
+to \SI{-93.6}{\celsius} at the exit. Small particles follow the gas
+temperature closely, while large particles cool more slowly. Behind the
+shock, the gas temperature returns to nearly the stagnation temperature. At
+the substrate, the D10, D50 and D90 particles are at \num{-8.4}, \num{-45.5}
+and \SI{32.5}{\celsius}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{temperature.png}
+\caption{Gas and particle temperature for the default inputs.}
+\label{fig:res-temperature}
+\end{figure}
+
+\paragraph{Pressure.} The static pressure falls from the absolute stagnation
+pressure of \SI{1480}{\kilo\pascal} to \SI{49.9}{\kilo\pascal} at the exit
+(Figure~\ref{fig:res-pressure}), then rises again behind the bow shock.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{pressure.png}
+\caption{Gas static pressure (absolute) for the default inputs.}
+\label{fig:res-pressure}
+\end{figure}

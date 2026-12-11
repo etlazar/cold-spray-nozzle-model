@@ -1,0 +1,124 @@
+\section{Model}
+\label{sec:theory}
+
+\subsection{Gas flow in the nozzle}
+
+The flow is assumed to be one-dimensional and isentropic, and the gas is
+treated as an ideal gas~\cite{alonso2022}. At each axial position, the Mach
+number $M$ is found from the local cross-sectional area $A$ and the throat
+area $A^*$:
+\begin{equation}
+  \frac{A}{A^*} = \frac{1}{M}\left[\frac{2}{\gamma+1}
+  \left(1+\frac{\gamma-1}{2}M^2\right)\right]^{\frac{\gamma+1}{2(\gamma-1)}}.
+  \label{eq:area-mach}
+\end{equation}
+The subsonic root is used upstream of the end of the throat and the supersonic
+root downstream of it. The gas temperature, pressure and density then follow
+from the stagnation values $T_0$, $P_0$ and $\rho_0$:
+\begin{align}
+  \frac{T_0}{T} &= 1+\frac{\gamma-1}{2}M^2, \label{eq:T}\\
+  \frac{P_0}{P} &= \left[1+\frac{\gamma-1}{2}M^2\right]^{\frac{\gamma}{\gamma-1}}, \\
+  \frac{\rho_0}{\rho} &= \left[1+\frac{\gamma-1}{2}M^2\right]^{\frac{1}{\gamma-1}},
+\end{align}
+where the stagnation density comes from the ideal gas law, $P_0=\rho_0 R T_0$.
+The gas velocity is
+\begin{equation}
+  v = M\sqrt{\gamma R T}.
+\end{equation}
+The gas viscosity is found from Sutherland's law~\cite{alonso2022}:
+\begin{equation}
+  \mu = \mu_0\,\frac{T_\text{ref}+C_s}{T+C_s}\left(\frac{T}{T_\text{ref}}\right)^{3/2}.
+\end{equation}
+In the standoff region the area stays equal to the exit area, so the Mach
+number and the other gas properties stay constant until the bow shock.
+
+\subsection{Bow shock}
+\label{sec:shock}
+
+The supersonic jet forms a bow shock ahead of the substrate. Its distance from
+the substrate is estimated with an empirical correlation~\cite{ozdemir2023}:
+\begin{equation}
+  L_\text{shock} = 0.143\,d_\text{exit}\exp\!\left(\frac{3.24}{M_\text{exit}^2}\right),
+\end{equation}
+where $d_\text{exit}$ is the exit diameter (or the exit radius, if
+\code{standoff\_length\_scale} is set to \code{'radius'}). The Mach number
+just behind the shock follows from the normal shock relation~\cite{ozdemir2023}:
+\begin{equation}
+  M_\text{shock}^2 = \frac{M_\text{exit}^2+\dfrac{2}{\gamma-1}}
+  {\dfrac{2\gamma}{\gamma-1}M_\text{exit}^2-1}.
+\end{equation}
+The Mach number then decreases linearly from $M_\text{shock}$ to zero at the
+substrate~\cite{ozdemir2023}. The stagnation temperature is unchanged across
+the shock, but the stagnation pressure drops by the normal shock ratio
+$P_{02}/P_{01}$. The pressure and density behind the shock are therefore
+computed from the reduced stagnation values.
+
+Figure~\ref{fig:shock-off} shows the velocities for the default inputs
+with the bow shock turned off; compare it with Figure~\ref{fig:res-velocity}
+in Section~\ref{sec:results}, where the shock is on. With
+$M_\text{exit}=2.86$ and $d_\text{exit}=\SI{3.81}{mm}$, the shock sits
+\SI{0.81}{mm} ahead of the substrate. Behind it the gas slows from 781 to
+\SI{210}{\metre\per\second} and then to zero at the substrate, and drag
+slows the particles. The effect is largest for small particles: the D10
+impact velocity drops from 747 to \SI{678}{\metre\per\second}, while D50
+drops only from 566 to \SI{559}{\metre\per\second} and D90 from 397 to
+\SI{395}{\metre\per\second}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{velocity_no_shock.png}
+\caption{Gas and particle velocity with the bow shock off (default inputs
+otherwise). The gas keeps the exit velocity all the way to the substrate.
+The inset shows the last \SI{5}{mm}; compare with
+Figure~\ref{fig:res-velocity}.}
+\label{fig:shock-off}
+\end{figure}
+
+\subsection{Particle velocity}
+
+Particles are assumed to travel along the nozzle axis, with drag as the only
+force acting on them~\cite{alonso2022}:
+\begin{equation}
+  m_p\frac{dv_p}{dt} = \frac{C_D\,\rho\,A_p}{2}\,\lvert v-v_p\rvert\,(v-v_p),
+  \label{eq:drag}
+\end{equation}
+where $m_p$ is the particle mass, $A_p=\pi d_p^2/4$ is its projected area, and
+$v_p$ is its velocity. The absolute value lets the drag change sign when a
+particle moves faster than the gas, as it does behind the shock. Using
+$dv_p/dt = v_p\,dv_p/dx$, the equation is integrated in $x$. The drag
+coefficient is the Clift et al.\ correlation used in~\cite{alonso2022}:
+\begin{equation}
+  C_D = \frac{24}{Re_p}\left(1+0.15\,Re_p^{0.687}\right)
+      + \frac{0.42}{1+4.25\times10^{4}\,Re_p^{-1.16}},
+\end{equation}
+with the relative Reynolds number
+\begin{equation}
+  Re_p = \frac{\rho\,d_p\,\lvert v-v_p\rvert}{\mu}.
+\end{equation}
+
+\subsection{Particle temperature}
+
+Particles are treated as lumped systems with a uniform temperature, since
+the Biot number is small for metal particles~\cite{ozdemir2023}. An energy
+balance between the gas and a particle gives
+\begin{equation}
+  c_{p,p}\frac{dT_p}{dt} = h_p\,\frac{A_s}{m_p}\,(T-T_p),
+\end{equation}
+where $A_s=\pi d_p^2$ is the particle surface area. This equation is also
+integrated in $x$. The heat transfer coefficient comes from the Ranz--Marshall
+Nusselt number~\cite{ozdemir2023}:
+\begin{equation}
+  h_p = Nu\,\frac{k_g}{d_p}, \qquad
+  Nu = 2+0.6\,Re_p^{1/2}\,Pr^{1/3}, \qquad
+  Pr = \frac{c_{p,g}\,\mu}{k_g}.
+\end{equation}
+The gas thermal conductivity $k_g$ is found from the NASA curve
+fit~\cite{mcbride1993}:
+\begin{equation}
+  \ln k_g = A\ln T + \frac{B}{T} + \frac{C}{T^2} + D,
+\end{equation}
+with $k_g$ in \si{\micro\watt\per\centi\metre\per\kelvin} (multiplied by
+$10^{-4}$ to give \si{\watt\per\metre\per\kelvin}) and $T$ in kelvin. The code
+uses the nitrogen coefficients $A=0.94306384$, $B=122.79898$,
+$C=-11839.435$ and $D=-0.10668773$. The gas specific heat $c_{p,g}$ is held
+constant.

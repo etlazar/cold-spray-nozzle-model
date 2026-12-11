@@ -1,0 +1,15 @@
+\section{Overview}
+
+This program models the flow of gas and powder through a converging--diverging
+cold spray nozzle and up to the substrate. It solves quasi-1D isentropic flow
+along the nozzle axis, with an optional bow shock just ahead of the substrate,
+and tracks the velocity and temperature of three representative particle sizes
+(D10, D50 and D90) carried by the gas.
+
+The model follows the 1D isentropic approach of Alonso et al.~\cite{alonso2022}.
+The bow shock and particle heating models follow Ozdemir and
+Muftu~\cite{ozdemir2023}, and the gas thermal conductivity comes from the NASA
+curve fits of McBride et al.~\cite{mcbride1993}.
+
+A run takes a few minutes at the default step size. The program can be used
+through a desktop app (Section~\ref{sec:using}) or from the command line.

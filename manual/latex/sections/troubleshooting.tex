@@ -1,0 +1,19 @@
+\section{Messages and Troubleshooting}
+
+\begin{description}[leftmargin=0pt, style=nextline]
+  \item[Check inputs] The particle sizes are not in order. Make sure
+        D10 $\le$ D50 $\le$ D90.
+  \item[Step size too large] The step size is larger than the smallest
+        particle diameter. Reduce the step size to the value given in the
+        message.
+  \item[Numerical instability] The solution for one or more particles is
+        non-physical. Reduce the step size or start particles at the inlet
+        gas velocity (Section~\ref{sec:numerics}).
+  \item[Mach solve failed] The area--Mach relation has no solution at some
+        point, usually because part of the nozzle is narrower than the
+        throat. The message gives the position and area ratio. Check the
+        nozzle dimensions.
+  \item[Bow shock placement] The standoff distance is shorter than the
+        calculated shock standoff, so the shock would sit inside the nozzle.
+        Increase the standoff distance or turn off the bow shock.
+\end{description}

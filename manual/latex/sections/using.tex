@@ -1,0 +1,41 @@
+\section{Using the App}
+\label{sec:using}
+
+Figure~\ref{fig:app-main} shows the app after a run with the default inputs.
+The inputs are on the left, the plot tabs are at the top right, and the
+results tables and export buttons are below the plots.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{app_main.png}
+\caption{The app after a run with the default inputs. Left: input panel, Run
+and Reset buttons, and progress bar. Right: plot tabs (here the Nozzle tab),
+the gas properties and particles-at-the-substrate tables, and the CSV export
+buttons.}
+\label{fig:app-main}
+\end{figure}
+
+\begin{enumerate}[leftmargin=*]
+  \item Enter the gas, powder and geometry/solver inputs in the panel on the
+        left (Section~\ref{sec:inputs}). \textbf{Reset to defaults} restores
+        the default values.
+  \item Press \textbf{Run}. The progress bar shows the current stage, the time
+        elapsed and an estimate of the time left. The app stays responsive
+        while the solver runs.
+  \item When the run finishes, the results appear in the plot tabs and the two
+        tables below them (Section~\ref{sec:outputs}). Click a tab to switch
+        plots; Figure~\ref{fig:app-velocity} shows the Velocity tab.
+  \item Use the export buttons to save the results as CSV files.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{app_velocity.png}
+\caption{The Velocity tab after the same run, showing the gas velocity and
+the velocity of the D10, D50 and D90 particles along the nozzle.}
+\label{fig:app-velocity}
+\end{figure}
+
+Before a run starts, the app checks that D10 $\le$ D50 $\le$ D90 and that the
+step size is no larger than the smallest particle diameter. If either check
+fails, it shows a message and does not run.

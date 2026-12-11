@@ -1,0 +1,29 @@
+\section{Setup}
+\label{sec:setup}
+
+The program needs Python 3.12 and the packages pinned in
+\code{environment.yml} (NumPy, SciPy, Matplotlib and PySide6). The easiest way
+to install them is with conda. From the project folder, run:
+
+\begin{lstlisting}
+conda env create -f environment.yml
+conda activate nozzle
+\end{lstlisting}
+
+\noindent Then start the desktop app:
+
+\begin{lstlisting}
+python app.py
+\end{lstlisting}
+
+\noindent To run once with the default inputs and show the plots without the app:
+
+\begin{lstlisting}
+python solver.py
+\end{lstlisting}
+
+\noindent To run the unit tests (slow, since several tests run the full solver):
+
+\begin{lstlisting}
+python -m unittest test_model
+\end{lstlisting}
